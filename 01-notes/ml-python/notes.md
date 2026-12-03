@@ -62,3 +62,15 @@ scores = cross_val_score(model, X, y, cv=cv, scoring="accuracy")
 print(f"Test accuracy: {scores.mean()*100:.1f}% ± {scores.std()*100:.1f}")
 
 ```
+
+## Apply Ridge Regression with `sklearn`
+```python
+from sklearn.linear_model import Ridge, LinearRegression
+
+for lam in lambdas:
+    w, b, _ = train(x_train, y_train, lam)
+    model = LinearRegression() if lam == 0 else Ridge(alpha=lam)
+    model.fit(x_train, y_train)
+
+    print(lam, np.max(np.abs(w - model.coef_)), abs(b - model.intercept_))
+```

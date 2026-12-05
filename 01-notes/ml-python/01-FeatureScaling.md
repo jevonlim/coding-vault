@@ -1,5 +1,6 @@
 # Preprocessing Data
 Date: 2026-12-04
+Link: [Link](https://scikit-learn.org/stable/modules/preprocessing.html)
 
 ---
 ## ==🔵`sklearn.preprocessing`==
@@ -104,5 +105,22 @@ print(rows * cols * 8 / 1e9, "GB") # is it large?
 Use `RobustScaler()`, as it uses median and IQR instead of mean and std
 
 **IQR (Interquartile Range)** - spread between 25th and 75th percentile
+
+---
+## ==🔵Why Does Scaling Matters in Correlation to Gradient Descent and Penalty==
+
+**Penalty**
+If one group of data has a big value in relative to another data, then after training, the coefficient of this data will be relatively small, the same applied either way.
+
+Big weight are penalized more heavily by penalty, which will cause blurry, which data is truly important and unimportant, it is possible that the important ones are being penalized more heavily just because of their weight. ==🟡Standardizing removes the unit effect, so shrinkage reflects importance.==
+
+**Gradient Descent**
+Learning rate might not be optimal for either of the data if data are different in size, it will cause zigzag, slow, or divergence during training.
+
+---
+## ==🔵Why Scaling is Fitted to Training Data only==
+
+1. **No Leakage** - test information should not influence the result
+2. **Compatibility** - test data resembles training data
 
 ---
